@@ -9,7 +9,7 @@
 
 **Liquid Glass YouTube Ad Muter, Auto-Skipper & Shorts Blocker for Redmi / HyperOS**
 
-[![Platform](https://img.shields.io/badge/Android-12%20--%2017%20(API%2031%E2%80%9337)-34D399?style=for-the-badge&logo=android&logoColor=white)](https://developer.android.com/)
+[![Platform](https://img.shields.io/badge/Android-8.0%20--%2017%20(API%2026%E2%80%9337)-34D399?style=for-the-badge&logo=android&logoColor=white)](https://developer.android.com/)
 [![HyperOS](https://img.shields.io/badge/HyperOS-China%20%26%20Global%20ROM-22D3EE?style=for-the-badge&logo=xiaomi&logoColor=white)](#redmi--hyperos-china-rom-setup-guide)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.0.21-8B5CF6?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![Jetpack Compose](https://img.shields.io/badge/UI-Liquid%20Glass%20Compose-3B82F6?style=for-the-badge&logo=jetpackcompose&logoColor=white)](#screenshots)
@@ -144,7 +144,7 @@ uses-permission: name='android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS'
 
 ## Building & Testing from Source
 
-**Requirements:** JDK 17 and Android SDK 37 (`compileSdk = 37`, `targetSdk = 37`, `minSdk = 31`).
+**Requirements:** JDK 17 and Android SDK 37 (`compileSdk = 37`, `targetSdk = 37`, `minSdk = 26` — supports Android 8.0 through Android 17 in one universal APK).
 
 ```bash
 # Run all JVM unit tests (Analyzer, State Machine, AudioController, RuntimeMonitor)

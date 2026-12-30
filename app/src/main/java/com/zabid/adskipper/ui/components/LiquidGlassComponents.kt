@@ -2,6 +2,7 @@ package com.zabid.adskipper.ui.components
 
 import android.graphics.RenderEffect
 import android.graphics.Shader
+import android.os.Build
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
@@ -76,7 +77,11 @@ fun LiquidBackdrop(modifier: Modifier = Modifier) {
     )
 
     val blurEffect = remember {
-        RenderEffect.createBlurEffect(90f, 90f, Shader.TileMode.CLAMP).asComposeRenderEffect()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            RenderEffect.createBlurEffect(90f, 90f, Shader.TileMode.CLAMP).asComposeRenderEffect()
+        } else {
+            null
+        }
     }
 
     Box(
@@ -87,7 +92,13 @@ fun LiquidBackdrop(modifier: Modifier = Modifier) {
         Canvas(
             modifier = Modifier
                 .fillMaxSize()
-                .graphicsLayer { renderEffect = blurEffect }
+                .then(
+                    if (blurEffect != null) {
+                        Modifier.graphicsLayer { renderEffect = blurEffect }
+                    } else {
+                        Modifier
+                    }
+                )
         ) {
             val w = size.width
             val h = size.height
