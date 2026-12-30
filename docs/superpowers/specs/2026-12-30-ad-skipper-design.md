@@ -4,7 +4,8 @@
 **Target Device:** Redmi Note 15 Pro+ (Chinese ROM / HyperOS, Android 14/15+, unrooted)  
 **Target App:** Official YouTube Android app (`com.google.android.youtube`)  
 **UI Aesthetic:** Liquid Glass (dark-first, translucent refractive glass surfaces, specular rim highlights, ambient light canvas)  
-**Deliverable:** Full native Kotlin + Jetpack Compose Android project and ready-to-install `.apk`
+**Author / Credits:** Developed by Zabid al Muttaki (`zabid.coder@gmail.com`)  
+**Deliverable:** Full native Kotlin + Jetpack Compose Android project, ready-to-install `.apk`, and published public GitHub repository + GitHub Release (`zabid-coder/ad-skipper`)
 
 ---
 
@@ -163,7 +164,11 @@ Built with **Jetpack Compose** (Material 3 foundation, custom Liquid Glass primi
      3. *HyperOS Autostart (`自启动`)* (**Open Autostart** button)
      4. *Battery — No Restrictions (`无限制`)* (live status + **Fix Battery** button)
      5. *Lock in Recents* (concise 1-line gesture tip so HyperOS doesn't kill the app)
-6. **Diagnostics Bottom Sheet (Glass Modal):**
+6. **Developer Credit Glass Footer:**
+   - Subtle Liquid Glass footer card at the bottom of the dashboard displaying:
+     - `"Developed by Zabid al Muttaki"`
+     - Clickable email pill (`zabid.coder@gmail.com`) that opens the device's mail app (`ACTION_SENDTO` `mailto:zabid.coder@gmail.com`) with safe fallback toast/copy-to-clipboard if no email app is configured.
+7. **Diagnostics Bottom Sheet (Glass Modal):**
    - Opened from the top-right activity chip.
    - Shows live detector state, `mutedByUs` flag, and the last 20 timestamped detection/action log entries with a Clear button.
 
@@ -209,7 +214,9 @@ Built with **Jetpack Compose** (Material 3 foundation, custom Liquid Glass primi
      - Schedules skip with custom `skipDelayMs`, enforces `1200 ms` cooldown, and triggers gesture fallback when skip button persists past `450 ms`.
      - *No Shorts* exits `SHORTS_NORMAL` and `SHORTS_AD`, suppresses Shorts ad swipe, and respects cooldown + burst cap.
      - *Auto-Swipe Shorts Ads* swipes on `SHORTS_AD` when *No Shorts* is off, ignores `SHORTS_NORMAL`, and respects `2500 ms` cooldown.
-2. **Build & APK Packaging:**
-   - Install Android SDK command-line tools (`platform-tools`, `platforms;android-35`, `build-tools;35.0.0`) locally on this Mac.
-   - Run `./gradlew testDebugUnitTest lintDebug assembleDebug assembleRelease` (signed with a generated local keystore for release APK convenience, plus debug APK).
-   - Export the ready-to-install APK to the workspace root (e.g. `AdSkipper-v1.0.apk`) and verify APK structure & manifest permissions (`aapt2 dump badging` / `permissions`).
+2. **Build, APK Packaging & GitHub Publishing:**
+   - Install JDK 17 (if not already present) and Android SDK command-line tools (`platform-tools`, `platforms;android-35`, `build-tools;35.0.0`) locally on this Mac.
+   - Run `./gradlew testDebugUnitTest lintDebug assembleDebug assembleRelease` (signed with a local release keystore so the release APK is directly installable on Redmi Note 15 Pro+).
+   - Export the ready-to-install APK to the workspace root (`AdSkipper-v1.0.apk`) and verify APK manifest/permissions (`aapt2 dump permissions`).
+   - Add a comprehensive `README.md` (with Redmi Note 15 Pro+ / HyperOS China ROM installation guide, feature overview, and developer attribution for Zabid al Muttaki — `zabid.coder@gmail.com`) and MIT `LICENSE`.
+   - Create a new public GitHub repository under `zabid-coder` (`ad-skipper`), push the committed source code, and publish GitHub Release `v1.0.0` with `AdSkipper-v1.0.apk` attached for direct phone download.
