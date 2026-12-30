@@ -9,6 +9,7 @@ import android.content.IntentFilter
 import android.graphics.Path
 import android.os.SystemClock
 import android.view.accessibility.AccessibilityEvent
+import androidx.core.content.ContextCompat
 import com.zabid.adskipper.data.RuntimeMonitor
 import com.zabid.adskipper.data.SettingsRepository
 import com.zabid.adskipper.engine.AdActionStateMachine
@@ -255,7 +256,12 @@ class AdSkipperAccessibilityService : AccessibilityService() {
     private fun registerScreenOffReceiver() {
         if (screenReceiverRegistered) return
         try {
-            registerReceiver(screenOffReceiver, IntentFilter(Intent.ACTION_SCREEN_OFF))
+            ContextCompat.registerReceiver(
+                this,
+                screenOffReceiver,
+                IntentFilter(Intent.ACTION_SCREEN_OFF),
+                ContextCompat.RECEIVER_NOT_EXPORTED
+            )
             screenReceiverRegistered = true
         } catch (_: Exception) {
             // Safe fallback if system disallows registration
