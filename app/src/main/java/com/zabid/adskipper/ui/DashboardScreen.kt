@@ -740,7 +740,7 @@ private fun HyperOsChecklistCard(
 
                     ChecklistStepRow(
                         icon = Icons.Rounded.PowerSettingsNew,
-                        title = "3. HyperOS Autostart (自启动)",
+                        title = "3. HyperOS Autostart",
                         subtitle = "Allow background Autostart so the service survives reboots.",
                         actionLabel = "Autostart",
                         done = false,
@@ -749,7 +749,7 @@ private fun HyperOsChecklistCard(
 
                     ChecklistStepRow(
                         icon = Icons.Rounded.BatteryChargingFull,
-                        title = "4. Battery — No Restrictions (无限制)",
+                        title = "4. Battery — No Restrictions",
                         subtitle = "Prevents HyperOS from sleeping Ad Skipper during long videos.",
                         actionLabel = if (system.isIgnoringBatteryOptimizations) "Done" else "Battery",
                         done = system.isIgnoringBatteryOptimizations,

@@ -242,7 +242,7 @@ class YouTubeNodeAnalyzer {
 
         // 1. Resource-ID skip match
         if (shortId != null && shortId in SKIP_BUTTON_IDS && effectiveClickableId != null && effectiveClickableBounds.isValid) {
-            val label = textTrimmed.ifBlank { "Skip" }
+            val label = textTrimmed.takeIf { it.isNotBlank() && it.all { ch -> ch.code < 128 } } ?: "Skip"
             if (acc.skipTarget == null) {
                 acc.skipTarget = SkipTarget(
                     nodeId = effectiveClickableId,
@@ -269,7 +269,8 @@ class YouTubeNodeAnalyzer {
             effectiveClickableBounds.height <= MAX_COMPACT_BUTTON_HEIGHT_PX
         ) {
             if (acc.skipTarget == null) {
-                val label = textTrimmed.ifBlank { descLower.ifBlank { "Skip" } }
+                val rawLabel = textTrimmed.ifBlank { descLower.ifBlank { "Skip" } }
+                val label = rawLabel.takeIf { it.all { ch -> ch.code < 128 } } ?: "Skip"
                 acc.skipTarget = SkipTarget(
                     nodeId = effectiveClickableId,
                     bounds = effectiveClickableBounds,
@@ -285,7 +286,9 @@ class YouTubeNodeAnalyzer {
             descLower in AD_EXACT_LABELS ||
             AD_PREFIX_LABELS.any { textLower.startsWith(it) || descLower.startsWith(it) }
         if (matchedAdText && acc.adWaitReason == null) {
-            acc.adWaitReason = "text:${textTrimmed.ifBlank { descLower }}"
+            val raw = textTrimmed.ifBlank { descLower }
+            val safeReason = raw.takeIf { it.all { ch -> ch.code < 128 } } ?: "ad_label"
+            acc.adWaitReason = "text:$safeReason"
         }
     }
 

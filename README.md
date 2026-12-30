@@ -58,7 +58,7 @@ Designed from the ground up with a dark-first **Liquid Glass** aesthetic (`Rende
       <br />
       <strong>HyperOS Setup &amp; Credits</strong>
       <br />
-      <sub>One-tap Restricted Settings, 自启动 &amp; 无限制 shortcuts</sub>
+      <sub>One-tap Restricted Settings, Autostart &amp; Battery shortcuts</sub>
     </td>
     <td align="center" width="33%">
       <img src="docs/media/screen-diagnostics.png" alt="Live Activity Log Diagnostics Sheet" width="260" />
@@ -78,11 +78,11 @@ Designed from the ground up with a dark-first **Liquid Glass** aesthetic (`Rende
 | Feature | How It Works |
 | :--- | :--- |
 | 🔇 **Smart Auto-Mute** | Instantly mutes `STREAM_MUSIC` when a YouTube video ad begins and restores audio automatically after the ad ends (`400 ms` anti-flicker debounce), when you leave YouTube, or when you lock your screen. Never unmutes a phone you already muted yourself. |
-| ⏭️ **Auto-Skip + Gesture Fallback** | Hybrid detector combining YouTube view resource IDs (`skip_ad_button`, `modern_skip_ad_text`, `ad_progress_text`, etc.) with English & Chinese labels (`Skip`, `Skip Ad`, `跳过`, `跳过广告`). Waits your chosen delay (`0 ms`–`2000 ms`), triggers `ACTION_CLICK`, and falls back to a coordinate `dispatchGesture` tap if YouTube ignores accessibility clicks. |
+| ⏭️ **Auto-Skip + Gesture Fallback** | Hybrid detector combining YouTube view resource IDs (`skip_ad_button`, `modern_skip_ad_text`, `ad_progress_text`, etc.) with English UI labels (`Skip`, `Skip Ad`, `Skip Ads`). Waits your chosen delay (`0 ms`–`2000 ms`), triggers `ACTION_CLICK`, and falls back to a coordinate `dispatchGesture` tap if YouTube ignores accessibility clicks. |
 | 🚫 **No Shorts Mode** | The millisecond YouTube opens the Shorts player (`reel_player_page_container` / `reel_watch_player`), Ad Skipper exits immediately (clicks the **Home** tab or sends `GLOBAL_ACTION_BACK`) with cooldown & burst protection so it never accidentally closes YouTube. |
 | ⬆️ **Auto-Swipe Shorts Ads** | When *No Shorts* is turned off, optionally detects sponsored Shorts ads and swipes up automatically with a `2500 ms` cooldown. |
 | 🧊 **Liquid Glass UI** | Edge-to-edge AMOLED interface with animated obsidian-aurora backdrop, frosted glass surfaces, specular borders, tactile spring switches, live 2×2 counters, and a 20-event Diagnostics sheet. |
-| 📱 **HyperOS China ROM Ready** | Built-in setup checklist with safe multi-fallback deep links into Xiaomi Security Center (`自启动`), Battery Saver (`无限制`), App Info (for Restricted Settings), and Accessibility Settings. |
+| 📱 **HyperOS China ROM Ready** | Built-in 100% English setup checklist with safe multi-fallback deep links into Xiaomi Security Center (Autostart), Battery Saver (No restrictions), App Info (for Restricted Settings), and Accessibility Settings. |
 | 🛡️ **100% Offline & Zero Root** | Works on stock unrooted phones without patching YouTube, and declares **zero network permissions**. |
 
 ---
@@ -93,13 +93,13 @@ Designed from the ground up with a dark-first **Liquid Glass** aesthetic (`Rende
 
 HyperOS Chinese ROM applies strict security and battery rules to sideloaded apps. Open **Ad Skipper** and complete the built-in 5-step checklist (each step has a one-tap shortcut button inside the app):
 
-| Step | Setting | English Path | HyperOS Chinese ROM Label |
-| :---: | :--- | :--- | :--- |
-| **1** | **Allow Restricted Settings** | App Info → tap **⋮** (top-right) → **Allow restricted settings** | 应用信息 → 右上角 **⋮** → **允许受限设置** |
-| **2** | **Accessibility Service** | Accessibility → Downloaded Apps → **Ad Skipper** → **ON** | 无障碍 → 已下载的应用 → **Ad Skipper** → **开启** |
-| **3** | **Autostart** | Security → Permissions → Autostart → enable **Ad Skipper** | 手机管家 → 权限管理 → **自启动** → 开启 |
-| **4** | **Battery Saver** | Battery Saver → **Ad Skipper** → **No restrictions** | 省电策略 → **Ad Skipper** → **无限制** |
-| **5** | **Lock in Recents** | Open Recent Apps → long-press **Ad Skipper** → tap **Lock** 🔒 | 最近任务 → 长按 **Ad Skipper** → 点击**锁定** 🔒 |
+| Step | Setting | Where to Enable (100% English UI) |
+| :---: | :--- | :--- |
+| **1** | **Allow Restricted Settings** | App Info → tap **⋮** (top-right) → **Allow restricted settings** |
+| **2** | **Accessibility Service** | Accessibility → Downloaded Apps → **Ad Skipper** → **ON** |
+| **3** | **Autostart** | Security → Permissions → Autostart → enable **Ad Skipper** |
+| **4** | **Battery Saver** | Battery Saver → **Ad Skipper** → **No restrictions** |
+| **5** | **Lock in Recents** | Open Recent Apps → long-press **Ad Skipper** → tap **Lock** 🔒 |
 
 ---
 
