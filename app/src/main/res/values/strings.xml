@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ad Skipper</string>
+    <string name="accessibility_service_label">Ad Skipper</string>
+    <string name="accessibility_service_description">Detects YouTube ads to mute audio, click Skip, and optionally block YouTube Shorts. Runs 100% offline with zero network access.</string>
+</resources>

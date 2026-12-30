@@ -14,7 +14,7 @@
 - Strictly offline: `AndroidManifest.xml` MUST NOT request `android.permission.INTERNET`.
 - Target device & OS floor: `minSdk = 31` (Android 12+), `compileSdk = 35`, `targetSdk = 35`, tuned for Redmi Note 15 Pro+ (HyperOS Chinese ROM, unrooted).
 - Target app scope: `com.google.android.youtube` only.
-- Developer attribution in UI & README: `Developed by Zabid al Muttaki` and clickable email `zabid.coder@gmail.com`.
+- Developer attribution in UI & README: `Developed by Zabid Al Muttaki` and clickable email `zabid.coder@gmail.com`.
 - GitHub publish target: new public repository `zabid-coder/ad-skipper` with release `v1.0.0` attaching `AdSkipper-v1.0.apk`.
 - Release keystore files (`*.jks`, `*.keystore`, `local.properties`) MUST stay gitignored and never be committed.
 
@@ -622,7 +622,7 @@ Layout (edge-to-edge scrollable dashboard with bottom navigation bar insets):
    - Auto-expands if Accessibility or Battery Unrestricted is missing; collapses into an emerald `"HyperOS Setup Complete ✓"` bar when ready (expandable anytime).
    - 5 rows: Allow Restricted Settings (`Open App Info`), Enable Accessibility Service (`Open Accessibility`), HyperOS Autostart `自启动` (`Open Autostart`), Battery "No restrictions" `无限制` (`Fix Battery`), Lock in Recents tip.
 6. **Developer Credit Glass Footer:**
-   - `"Developed by Zabid al Muttaki"`
+   - `"Developed by Zabid Al Muttaki"`
    - Clickable email glass pill `zabid.coder@gmail.com` launching `ACTION_SENDTO` (`mailto:zabid.coder@gmail.com`), falling back to copying the email to clipboard + Toast if no mail app is installed.
 
 - [ ] **Step 4: Compile debug APK & run all tests and Android Lint**
@@ -664,7 +664,7 @@ keytool -genkeypair -v \
   -keyalg RSA -keysize 2048 -validity 10000 \
   -alias adskipper \
   -storepass adskipper2026 -keypass adskipper2026 \
-  -dname "CN=Zabid al Muttaki, OU=Mobile, O=Zabid, L=Dhaka, C=BD"
+  -dname "CN=Zabid Al Muttaki, OU=Mobile, O=Zabid, L=Dhaka, C=BD"
 ```
 Write `signing.properties` (gitignored), run `./gradlew :app:testDebugUnitTest :app:assembleRelease`, and copy `app/build/outputs/apk/release/app-release.apk` to `AdSkipper-v1.0.apk`.
 
@@ -682,7 +682,7 @@ Expected: `android.permission.INTERNET` is NOT present; APK signature verifies c
 Include:
 - Overview of **Ad Skipper** (Liquid Glass UI, Auto-Mute, Auto-Skip with custom delay, No Shorts blocker, Shorts Ad Auto-Swipe, 100% offline).
 - Step-by-step **Redmi Note 15 Pro+ / HyperOS China ROM** installation & setup guide (including "Allow restricted settings" for sideloaded APKs, Accessibility Service, Autostart `自启动`, Battery `无限制`, and Lock in Recents).
-- Build instructions and Developer Credits (`Developed by Zabid al Muttaki`, `zabid.coder@gmail.com`).
+- Build instructions and Developer Credits (`Developed by Zabid Al Muttaki`, `zabid.coder@gmail.com`).
 
 Commit `README.md` and `LICENSE`.
 

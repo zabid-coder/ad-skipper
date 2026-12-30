@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Frosted glass outer ring -->
+    <path
+        android:fillAlpha="0.16"
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M54,23 C71.12,23 85,36.88 85,54 C85,71.12 71.12,85 54,85 C36.88,85 23,71.12 23,54 C23,36.88 36.88,23 54,23 Z"
+        android:strokeAlpha="0.55"
+        android:strokeColor="#FF67E8F9"
+        android:strokeWidth="1.6" />
+    <!-- Fast-forward / Skip double chevron -->
+    <path
+        android:fillColor="#FFF8FAFC"
+        android:pathData="M37,42 L53,54 L37,66 Z" />
+    <path
+        android:fillColor="#FF67E8F9"
+        android:pathData="M52,42 L68,54 L52,66 Z" />
+    <!-- Skip bar -->
+    <path
+        android:fillColor="#FFF8FAFC"
+        android:pathData="M70,42 L74.5,42 L74.5,66 L70,66 Z" />
+</vector>

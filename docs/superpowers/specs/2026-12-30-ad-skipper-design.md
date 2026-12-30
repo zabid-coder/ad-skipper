@@ -4,7 +4,7 @@
 **Target Device:** Redmi Note 15 Pro+ (Chinese ROM / HyperOS, Android 14/15+, unrooted)  
 **Target App:** Official YouTube Android app (`com.google.android.youtube`)  
 **UI Aesthetic:** Liquid Glass (dark-first, translucent refractive glass surfaces, specular rim highlights, ambient light canvas)  
-**Author / Credits:** Developed by Zabid al Muttaki (`zabid.coder@gmail.com`)  
+**Author / Credits:** Developed by Zabid Al Muttaki (`zabid.coder@gmail.com`)  
 **Deliverable:** Full native Kotlin + Jetpack Compose Android project, ready-to-install `.apk`, and published public GitHub repository + GitHub Release (`zabid-coder/ad-skipper`)
 
 ---
@@ -166,7 +166,7 @@ Built with **Jetpack Compose** (Material 3 foundation, custom Liquid Glass primi
      5. *Lock in Recents* (concise 1-line gesture tip so HyperOS doesn't kill the app)
 6. **Developer Credit Glass Footer:**
    - Subtle Liquid Glass footer card at the bottom of the dashboard displaying:
-     - `"Developed by Zabid al Muttaki"`
+     - `"Developed by Zabid Al Muttaki"`
      - Clickable email pill (`zabid.coder@gmail.com`) that opens the device's mail app (`ACTION_SENDTO` `mailto:zabid.coder@gmail.com`) with safe fallback toast/copy-to-clipboard if no email app is configured.
 7. **Diagnostics Bottom Sheet (Glass Modal):**
    - Opened from the top-right activity chip.
@@ -218,5 +218,5 @@ Built with **Jetpack Compose** (Material 3 foundation, custom Liquid Glass primi
    - Install JDK 17 (if not already present) and Android SDK command-line tools (`platform-tools`, `platforms;android-35`, `build-tools;35.0.0`) locally on this Mac.
    - Run `./gradlew testDebugUnitTest lintDebug assembleDebug assembleRelease` (signed with a local release keystore so the release APK is directly installable on Redmi Note 15 Pro+).
    - Export the ready-to-install APK to the workspace root (`AdSkipper-v1.0.apk`) and verify APK manifest/permissions (`aapt2 dump permissions`).
-   - Add a comprehensive `README.md` (with Redmi Note 15 Pro+ / HyperOS China ROM installation guide, feature overview, and developer attribution for Zabid al Muttaki — `zabid.coder@gmail.com`) and MIT `LICENSE`.
+   - Add a comprehensive `README.md` (with Redmi Note 15 Pro+ / HyperOS China ROM installation guide, feature overview, and developer attribution for Zabid Al Muttaki — `zabid.coder@gmail.com`) and MIT `LICENSE`.
    - Create a new public GitHub repository under `zabid-coder` (`ad-skipper`), push the committed source code, and publish GitHub Release `v1.0.0` with `AdSkipper-v1.0.apk` attached for direct phone download.
